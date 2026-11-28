@@ -83,7 +83,7 @@ function Scanner() {
             <p className="text-sm text-muted-foreground">Search Chicagoland for high-trust businesses whose web presence doesn't match their reputation.</p>
           </div>
           <p className="inline-flex items-center gap-2 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
-            <GlobeOff className="h-3.5 w-3.5" />{live.isFetching ? "Searching live listings…" : isLive ? "Live listings via web search" : "Sample listings — live search unavailable"}
+            <GlobeOff className="h-3.5 w-3.5" />{live.isFetching ? "Searching live listings…" : isLive ? "Live listings via Google Search" : "Sample listings — live search unavailable"}
           </p>
         </div>
 

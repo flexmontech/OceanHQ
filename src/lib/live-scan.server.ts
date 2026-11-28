@@ -1,4 +1,3 @@
-import { generateResponse } from "@lovable.dev/ai-gateway";
 import { isHighTrust, prospectScore, slugify } from "@/lib/leads";
 import { scanProspects, type Prospect, type ScanInput } from "@/lib/scanner";
 
@@ -9,16 +8,18 @@ const TTL = 1000 * 60 * 60 * 6;
 
 type Raw = { business_name?: string; owner_name?: string; phone?: string; email?: string; city?: string; rating?: number; review_count?: number; has_website?: boolean; review?: string };
 
-async function fetchLive(trade: string, area: string): Promise<Prospect[]> {
+async function fetchGemini(trade: string, area: string, key: string): Promise<Prospect[]> {
   const where = area === "all" ? "the Chicago suburbs (Chicagoland)" : area.startsWith("region:") ? `the ${area.slice(7)} Chicago suburbs` : `${area}, Illinois`;
-  const prompt = `Search the web (Google Maps, Yelp, BBB listings) to find up to 12 real, currently operating ${trade} businesses in ${where}. Return ONLY a JSON array, no prose. Each item: {"business_name":string,"owner_name":string or "","phone":string or "","email":string or "","city":string,"rating":number (Google rating 0-5),"review_count":number,"has_website":boolean,"review":short customer review quote or ""}. Only include businesses you found in search results; never invent any.`;
-  const res = await generateResponse({ model: "openai/gpt-6-astra", tools: [{ type: "web_search" }], input: prompt });
-  const text = res.output
-    .flatMap((o) => (o.type === "message" ? o.content : []))
-    .map((c) => (c.type === "output_text" ? c.text : ""))
-    .join("")
-    // drop inline citation links like " ([site](url))"
-    .replace(/\s*\(\[[^\]]*\]\([^)]*\)\)/g, "");
+  const prompt = `Use Google Search to find up to 12 real, currently operating ${trade} businesses in ${where}. Return ONLY a JSON array, no prose. Each item: {"business_name":string,"owner_name":string or "","phone":string or "","email":string or "","city":string,"rating":number (Google rating 0-5),"review_count":number,"has_website":boolean,"review":short customer review quote or ""}. Only include businesses you found in search results; never invent any.`;
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${key}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], tools: [{ google_search: {} }] }),
+    signal: AbortSignal.timeout(45000),
+  });
+  if (!res.ok) throw new Error(`Gemini ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  const json = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+  const text = json.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
   const match = text.match(/\[[\s\S]*\]/);
   if (!match) throw new Error("No JSON in Gemini response");
   const rows = JSON.parse(match[0]) as Raw[];
@@ -58,16 +59,18 @@ async function fetchLive(trade: string, area: string): Promise<Prospect[]> {
 }
 
 export async function liveScan(input: ScanInput): Promise<LiveScanResult> {
+  const key = process.env["google_api_keys"];
   const filter = (list: Prospect[]) =>
     list
       .filter((p) => p.rating >= input.minRating && p.review_count >= input.minReviews && (!input.onlyNoWebsite || !p.has_website))
       .sort((a, b) => b.score - a.score)
       .slice(0, input.limit ?? 12);
+  if (!key) return { source: "sample", prospects: scanProspects(input) };
   const ck = `${input.trade}|${input.area}`;
   try {
     let hit = cache.get(ck);
     if (!hit || Date.now() - hit.at > TTL) {
-      hit = { at: Date.now(), prospects: await fetchLive(input.trade, input.area) };
+      hit = { at: Date.now(), prospects: await fetchGemini(input.trade, input.area, key) };
       if (hit.prospects.length) cache.set(ck, hit);
     }
     if (!hit.prospects.length) return { source: "sample", prospects: scanProspects(input) };
