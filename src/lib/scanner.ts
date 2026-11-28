@@ -43,7 +43,7 @@ export type ScanInput = {
   minRating: number;
   minReviews: number;
   onlyNoWebsite: boolean;
-  limit?: number;
+  limit?: number | undefined;
 };
 
 type Pool = { prefix: string[]; core: string[] };

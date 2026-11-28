@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { scanLive } from "@/lib/live-scan.functions";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { ArrowRight, Check, GlobeOff, Radar, Search, ShieldCheck, Star } from "lucide-react";
@@ -52,7 +54,11 @@ function Scanner() {
   const [busyId, setBusyId] = useState<string | null>(null);
 
   const known = useMemo(() => new Set([...names, ...added]), [names, added]);
-  const results = useMemo(() => scanProspects(applied), [applied]);
+  const runScan = useServerFn(scanLive);
+  const sample = useMemo(() => scanProspects(applied), [applied]);
+  const live = useQuery({ queryKey: ["scan", applied], queryFn: () => runScan({ data: applied }), staleTime: 1000 * 60 * 30 });
+  const results = live.data?.prospects ?? sample;
+  const isLive = live.data?.source === "live";
 
   async function add(p: Prospect) {
     setBusyId(p.id);
@@ -77,7 +83,7 @@ function Scanner() {
             <p className="text-sm text-muted-foreground">Search Chicagoland for high-trust businesses whose web presence doesn't match their reputation.</p>
           </div>
           <p className="inline-flex items-center gap-2 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
-            <GlobeOff className="h-3.5 w-3.5" />Sample listings — connect Google Places for live data
+            <GlobeOff className="h-3.5 w-3.5" />{live.isFetching ? "Searching live listings…" : isLive ? "Live listings via Google Search" : "Sample listings — live search unavailable"}
           </p>
         </div>
 
