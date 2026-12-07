@@ -1,4 +1,4 @@
-export const SUPPORT_EMAIL = "info@oceanhq.tech";
+export const SUPPORT_EMAIL = "info@flexmon.tech";
 
 export const SITE_CHAT_QUESTIONS = [
   "What is OceanHQ?",
@@ -14,7 +14,7 @@ const FAQ: { keys: string[]; answer: string }[] = [
   { keys: ["ai", "chatbot", "review repl", "assistant"], answer: "We offer AI tools for clients: a 24/7 website chat assistant and ready-made replies to Google reviews." },
   { keys: ["join", "sign up", "signup", "pilot", "start"], answer: "You can join the pilot from the Join page at the top of the site. We'll be in touch shortly after." },
   { keys: ["area", "where", "chicago", "suburb", "location"], answer: "We currently serve Chicago and the surrounding suburbs — west, northwest, south, southwest and east." },
-  { keys: ["contact", "email", "phone", "address", "reach"], answer: `You can reach us at ${SUPPORT_EMAIL}, or visit 546 Main Street, Chicago, IL.` },
+  { keys: ["contact", "email", "phone", "address", "reach"], answer: `You can reach us at info@oceanhq.tech, or visit 546 Main Street, Chicago, IL.` },
   { keys: ["hello", "hi", "hey"], answer: "Hello! Ask me anything general about OceanHQ." },
 ];
 
