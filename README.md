@@ -3,22 +3,22 @@ All rights reserved. Intellectual proprietary work, do not copy without prior wr
 
 ---
 
-# KinetiqTrade
+# OceanHQ
 
 **Portfolio division:** Web Design & Development
 
-### Website demos and lead generation for local service businesses
+### AI workspace for search, lead generation and document workflows
 
 **A FLEXMON LLC product**  
 *#Tech + #AI — The Future. | USA | Europe | Africa*
 
-KinetiqTrade helps web-service providers identify promising local businesses, create tailored website demos, and turn those opportunities into organised sales conversations. Built with home-service trades in mind, it brings prospect discovery, demo presentation, lead tracking, and follow-up messaging together in one practical workflow—so a business can see what its website could look like before deciding whether to move forward.
+OceanHQ helps web-service providers identify promising local businesses, create tailored website demos, and turn those opportunities into organised sales conversations. Built with home-service trades in mind, it brings prospect discovery, demo presentation, lead tracking, and follow-up messaging together in one practical workflow—so a business can see what its website could look like before deciding whether to move forward.
 
 ---
 
-## What KinetiqTrade Does
+## What OceanHQ Does
 
-KinetiqTrade is a local-business lead generation and demo website sales platform. Its initial focus is home-service businesses such as HVAC, roofing, plumbing, tree service, landscaping, and painting across Chicago's western suburbs, including Aurora, Joliet, Naperville, Bolingbrook, and Wheaton.
+OceanHQ is a local-business lead generation and demo website sales platform. Its initial focus is home-service businesses such as HVAC, roofing, plumbing, tree service, landscaping, and painting across Chicago's western suburbs, including Aurora, Joliet, Naperville, Bolingbrook, and Wheaton.
 
 The platform supports a simple sales journey:
 
@@ -81,7 +81,7 @@ Drafts can dynamically include available business details such as owner name, bu
 ## Project Status
 
 **Owner:** FLEXMON LLC  
-**Project:** KinetiqTrade  
+**Project:** OceanHQ  
 **Status:** Active development
 
 **Live application:** https://kinetiqtrade.lovable.app
