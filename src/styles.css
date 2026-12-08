@@ -461,3 +461,41 @@ body { font-family: var(--font-body); letter-spacing: 0; }
   .home-hero::after { background: linear-gradient(90deg, oklch(0.97 0.03 160 / 94%), oklch(0.97 0.03 160 / 70%)); }
 }
 @media (prefers-reduced-motion: reduce) { .home-hero-copy { animation: none; } }
+
+/* Light crimson & warm amber workspace, with a sky-blue accent. Demo sites keep their own tokens. */
+:root, .dark {
+  --kq-navy: oklch(0.3 0.06 20);
+  --kq-coral: oklch(0.63 0.22 16);
+  --kq-purple: oklch(0.72 0.14 230);
+  --kq-grey: oklch(0.975 0.015 70);
+  --background: var(--kq-grey);
+  --foreground: oklch(0.26 0.04 25);
+  --card: oklch(0.995 0.006 75);
+  --popover: oklch(0.995 0.006 75);
+  --primary: oklch(0.6 0.21 16);
+  --primary-foreground: oklch(0.99 0.005 20);
+  --secondary: oklch(0.94 0.035 60);
+  --muted: oklch(0.945 0.02 60);
+  --muted-foreground: oklch(0.47 0.04 30);
+  --accent: oklch(0.77 0.16 70);
+  --accent-foreground: oklch(0.25 0.05 50);
+  --trust: oklch(0.62 0.14 235);
+  --border: oklch(0.89 0.03 55);
+  --input: oklch(0.87 0.035 55);
+  --crimson: oklch(0.6 0.21 16);
+  --kq-gradient: linear-gradient(90deg, var(--crimson), var(--accent), oklch(0.72 0.14 230));
+  --stage-discovered: oklch(0.62 0.14 235);
+  --stage-won: oklch(0.6 0.15 150);
+  --home-scrim: linear-gradient(90deg, oklch(0.98 0.015 70 / 95%), oklch(0.98 0.015 70 / 78%) 42%, oklch(0.98 0.015 70 / 0%) 74%);
+  --home-shadow: 0 18px 50px oklch(0.35 0.08 20 / 18%);
+  --tab-home: oklch(0.92 0.06 16);
+  --tab-home-ink: oklch(0.45 0.18 16);
+  --page-leads: oklch(0.96 0.03 15);
+  --page-audits: oklch(0.965 0.04 78);
+  --page-scanner: oklch(0.955 0.035 230);
+  --page-join: oklch(0.965 0.03 45);
+}
+.raise-chip { border-color: oklch(0.9 0.03 50); background: linear-gradient(180deg, oklch(1 0 0 / 96%), oklch(0.97 0.02 60 / 88%)); }
+@media (max-width: 767px) {
+  .home-hero::after { background: linear-gradient(90deg, oklch(0.98 0.015 70 / 94%), oklch(0.98 0.015 70 / 70%)); }
+}
