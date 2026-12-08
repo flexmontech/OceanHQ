@@ -160,16 +160,30 @@ export function firstName(owner: string | null) {
 
 export function pitches(lead: Lead, link: string) {
   const name = firstName(lead.owner_name);
-  const email = `Subject: ${lead.business_name} — missed calls?
+  const trade = lead.trade.toLowerCase();
+  const email = `Subject: ${name}, ${lead.rating}★ from ${lead.review_count} reviews deserves more calls
 
 Hi ${name},
 
-${lead.rating}★ across ${lead.review_count} Google reviews is rare in ${lead.city}. But homeowners searching at night often can't find a site to call from, so those jobs go elsewhere.
+I came across ${lead.business_name} while researching the best ${trade} companies in ${lead.city}. A ${lead.rating}★ rating across ${lead.review_count} Google reviews puts you in the top tier locally — your customers clearly trust you.
 
-I built you a free demo with tap-to-call and an estimate form:
+Here's the problem: when a homeowner has an urgent ${trade} job, they search on their phone, compare two or three options in under a minute, and call whoever looks most established online. Without a strong website, your hard-earned reputation stays hidden, and those calls go to competitors with fewer stars but a better web presence.
+
+So rather than pitch you an idea, I built you a free working demo:
 ${link}
 
-Want it live on your domain this week?`;
+It already includes:
+• Tap-to-call on every screen, so mobile visitors reach you instantly
+• Your real reviews front and centre to win trust in seconds
+• A free-estimate form that captures leads even after hours
+• Your service areas, so you show up for nearby searches
+
+It takes about 30 seconds to look at on your phone. If you like it, we can launch it on your own domain within a week — no long contracts, and you see everything before you decide.
+
+Would you be open to a quick 10-minute call this week to talk it through?
+
+Best regards,
+OceanHQ`;
 
   const sms = `Hi ${name}, saw ${lead.business_name}'s ${lead.rating}★ reviews in ${lead.city}. I made you a free demo website. Want to see it on your phone? ${link}`;
 

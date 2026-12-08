@@ -24,9 +24,9 @@ describe("lead rules", () => {
     expect(STAGES).toEqual(["Discovered", "Active Ready", "Pitched", "Viewed", "Won"]);
     expect(STAGES).not.toContain("Demo Ready");
   });
-  it("cold email body stays under 75 words", () => {
+  it("cold email body stays readable (under 260 words)", () => {
     const body = pitches(lead, "https://x.app/preview/fox").email.split("\n").slice(1).join(" ");
-    expect(wordCount(body)).toBeLessThan(75);
+    expect(wordCount(body)).toBeLessThan(260);
   });
 });
 
