@@ -6,7 +6,7 @@ export type LiveScanResult = { source: "live" | "sample"; prospects: Prospect[] 
 const cache = new Map<string, { at: number; prospects: Prospect[] }>();
 const TTL = 1000 * 60 * 60 * 6;
 
-type Raw = { business_name?: string; owner_name?: string; phone?: string; email?: string; city?: string; rating?: number; review_count?: number; has_website?: boolean; review?: string };
+type Raw = { business_name?: string | undefined; owner_name?: string | undefined; phone?: string | undefined; email?: string | undefined; city?: string | undefined; rating?: number | undefined; review_count?: number | undefined; has_website?: boolean | undefined; review?: string | undefined };
 
 type Serp = { title?: string; phone?: string; rating?: number; reviews?: number; website?: string; address?: string };
 
