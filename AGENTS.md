@@ -16,3 +16,5 @@
 - Workspace and homepage presentation use global semantic tokens; demo sites explicitly scope their own surface and action tokens to keep workspace theme changes isolated.
 - Prospect scanning lives in src/lib/scanner.ts and returns deterministic generated listings; keep every listing field produced there so the live listings provider can be swapped in behind scanProspects without touching the UI.
 - Live prospect search runs server-side in src/lib/live-scan.server.ts (user's own Gemini key in the google_api_keys secret, model gemini-flash-latest; never the Lovable AI Gateway — the user forbids Lovable credits for external queries), cached 6h per trade+area, and falls back to scanProspects sample data on any failure so the scanner never breaks.
+- Live prospect search tries SerpApi Google Maps first (serpapi_api_key, user's own key), then Gemini, then sample data — real listings, no Lovable AI credits.
+- Pitch emails send via the linked Gmail connector in src/lib/outreach.server.ts, only to the lead's saved email and with the server-generated pitch, so the open pilot app can't be used to mail arbitrary addresses.

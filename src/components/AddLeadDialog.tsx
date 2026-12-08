@@ -27,6 +27,7 @@ export function AddLeadDialog({ onAdded }: { onAdded: () => void }) {
       slug, business_name, trade, city,
       owner_name: String(f.get("owner_name") || "") || null,
       phone: String(f.get("phone") || "") || null,
+      email: String(f.get("email") || "").trim() || null,
       rating: Math.min(5, Math.max(0, Number(f.get("rating")) || 0)),
       review_count: Math.max(0, Math.floor(Number(f.get("review_count")) || 0)),
       reviews: quote ? [{ author: "Google reviewer", text: quote, rating: 5 }] : [],
@@ -52,6 +53,7 @@ export function AddLeadDialog({ onAdded }: { onAdded: () => void }) {
             <div className="grid gap-1.5"><Label>Owner name</Label><Input name="owner_name" maxLength={80} /></div>
             <div className="grid gap-1.5"><Label>Phone</Label><Input name="phone" maxLength={20} /></div>
           </div>
+          <div className="grid gap-1.5"><Label>Email</Label><Input name="email" type="email" maxLength={120} /></div>
           <div className="grid grid-cols-2 gap-3">
             <div className="grid gap-1.5"><Label>Trade</Label>
               <Select value={trade} onValueChange={setTrade}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{TRADES.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}</SelectContent></Select>

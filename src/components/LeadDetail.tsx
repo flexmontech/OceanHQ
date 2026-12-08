@@ -1,18 +1,33 @@
 import { useState } from "react";
-import { Copy, ExternalLink, Monitor, Smartphone, Star, Eye } from "lucide-react";
+import { Copy, ExternalLink, Send, Monitor, Smartphone, Star, Eye } from "lucide-react";
 import { toast } from "sonner";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useServerFn } from "@tanstack/react-start";
+import { useQueryClient } from "@tanstack/react-query";
+import { sendPitchEmail } from "@/lib/outreach.functions";
 import { pitches, STAGES, type Lead } from "@/lib/leads";
 
 export function LeadDetail({ lead, onClose, onStage }: { lead: Lead | null; onClose: () => void; onStage: (id: string, s: string) => void }) {
   const [device, setDevice] = useState<"mobile" | "desktop">("mobile");
+  const [sending, setSending] = useState(false);
+  const send = useServerFn(sendPitchEmail);
+  const qc = useQueryClient();
   if (!lead) return null;
   const origin = typeof window !== "undefined" ? window.location.origin : "";
   const link = `${origin}/preview/${lead.slug}`;
   const p = pitches(lead, link);
+  async function sendEmail(id: string, to: string) {
+    if (!window.confirm(`Send this cold email from your Gmail to ${to}?`)) return;
+    setSending(true);
+    const r = await send({ data: { leadId: id } }).catch(() => ({ ok: false, error: "Couldn't send. Please try again." }));
+    setSending(false);
+    if (!r.ok) { toast.error(r.error ?? "Couldn't send."); return; }
+    toast.success(`Email sent to ${to}`);
+    qc.invalidateQueries({ queryKey: ["leads"] });
+  }
   const copy = (t: string) => { navigator.clipboard.writeText(t); toast.success("Copied"); };
 
   return (
@@ -44,6 +59,11 @@ export function LeadDetail({ lead, onClose, onStage }: { lead: Lead | null; onCl
               <TabsContent key={k} value={k}>
                 <div className="relative rounded-lg border bg-muted/50 p-4">
                   <Button size="sm" className="absolute right-2 top-2" onClick={() => copy(p[k])}><Copy className="h-4 w-4" />Copy</Button>
+                  {k === "email" && (
+                    <Button size="sm" variant="secondary" className="absolute right-2 top-11" disabled={sending || !lead.email} title={lead.email ? `Send to ${lead.email}` : "Add an email address to this lead first"} onClick={() => lead.email && sendEmail(lead.id, lead.email)}>
+                      <Send className="h-4 w-4" />{sending ? "Sending…" : "Send"}
+                    </Button>
+                  )}
                   <pre className="whitespace-pre-wrap pr-20 font-sans text-sm leading-relaxed">{p[k]}</pre>
                 </div>
               </TabsContent>
